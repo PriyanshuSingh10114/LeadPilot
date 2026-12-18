@@ -6,7 +6,21 @@ Priyanshu Singh · VIT Bhopal University · Prewise Digital AI Workflows assessm
 
 LeadPilot collects synthetic website and Instagram enquiries, records qualification evidence and lets sales operators inspect decisions, resolve reviews and replay failed work. All messaging and scheduling are simulations. No public deployment. Demo video pending recording.
 
-![Local operator workspace captured by Playwright](docs/overview.png)
+![Local operator workspace captured by Playwright in fixture mode](docs/overview.png)
+
+## Live assessment results
+
+The selected prompt is **V2** on GPT-4o (returned snapshot gpt-4o-2024-08-06). This checkout runs live inference with simulated delivery. Fresh installations default to fixture mode. The screenshot above shows the earlier fixture smoke test.
+
+Metric | V1 | V2
+---|---:|---:
+Classification | 12/36 | 26/36
+Hot recall | 2/13 | 12/13
+Correct route and status | 12/45 | 22/45
+Labelled fields | 39/147 | 61/147
+Estimated USD | 0.1078825 | 0.1842925
+
+V2 improved Hot capture but still missed 23 routes. The frozen comparison produced no completed Warm follow-ups or Cold parking. Separate [application checks](docs/application-verification.md) exercised both paths with more explicit messages. Keep human supervision. Review the [live report](docs/evaluation-report.md) before recording.
 
 ## System
 
@@ -89,7 +103,9 @@ $env:BROWSER_CHANNEL='msedge'
 npm.cmd --prefix frontend test
 ```
 
-The CI workflow uses Chromium. Local results were 24 pytest passes, one Edge pass and a successful production build. Both **simulated** passes scored 35/36 classifications, 12/13 Hot recall and 44/45 routes. No live model preference is established. [Report](docs/evaluation-report.md) · [Method and failure analysis](docs/method.md)
+The CI workflow uses Chromium. Local results were 24 pytest passes, one Edge pass and a successful production build. Both [archived fixture passes](docs/fixture-report.md) scored 35/36 classifications, 12/13 Hot recall and 44/45 routes. Fixture runs now write to evaluation/fixture and leave the dashboard's live comparison intact. [Live report](docs/evaluation-report.md) · [Method and failure analysis](docs/method.md)
+
+Use `python -m evaluation.audit` for offline consistency checks. With the live API and worker running, `python scripts/verify_live.py` creates synthetic records, consumes model tokens and reserves a simulated slot. Use a dedicated demo CRM with at least one free slot. To check the trace UI, supply the private API_TOKEN through the shell environment and run `node frontend/check-trace.mjs` with Edge installed. Avoid printing the token or adding it to shell history.
 
 ## Repository guide
 
@@ -97,4 +113,4 @@ backend contains API, policies, PostgreSQL access, graph, worker and tests. fron
 
 [Coverage matrix](docs/requirements-matrix.md) · [Product brief](docs/mini-prd.md) · [Reflection](docs/reflection.md) · [Demo](docs/demo-walkthrough.md) · [Deployment](docs/deployment.md)
 
-OpenAI Codex assisted with implementation, synthetic labels, testing and documentation. Review the assumptions, code and measurements before submission. The single operator credential, serial worker, synthetic identities, simplified conversation handling and unverified live integrations limit this to an assessment environment.
+OpenAI Codex assisted with implementation, synthetic labels, testing and documentation. Review the assumptions, code and measurements before submission. The single operator credential, serial worker, synthetic identities, simplified conversation handling and simulated delivery limit this to an assessment environment.

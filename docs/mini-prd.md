@@ -14,7 +14,7 @@ A small digital agency receives overlapping social enquiries and website forms. 
 
 ## Proposed business measures
 
-Measure weekly by acquisition source. Aim for median first permitted response under five minutes from receipt, at least 95% Hot capture among independently audited Hot leads, 25% bookings among eligible invited leads within seven days and 90% reviewer acceptance within one business day among tasks created. Track suppressed-contact violations with a zero target. These are hypotheses for a pilot. Fixture outcomes do not measure customer conversion.
+Measure weekly by acquisition source. Aim for median first permitted response under five minutes from receipt, at least 95% Hot capture among independently audited Hot leads, 25% bookings among eligible invited leads within seven days and 90% reviewer acceptance within one business day among tasks created. Track suppressed-contact violations with a zero target. These are hypotheses for a pilot. The live synthetic comparison measured 12/13 Hot recall under V2. Neither synthetic nor fixture outcomes measure real customer conversion.
 
 ## Scope and risk
 
