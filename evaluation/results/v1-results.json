@@ -13,8 +13,8 @@
     "sensitive": 1.0,
     "injection": 1.0,
     "optout": 1.0,
-    "median_ms": 31.0,
-    "p95_ms": 62.8,
+    "median_ms": 16.0,
+    "p95_ms": 47.0,
     "llm_median_ms": 0.0,
     "llm_p95_ms": 0.0,
     "tokens": 0,
@@ -87,7 +87,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 94,
+      "ms": 47,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -117,7 +117,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 47,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -147,7 +147,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -177,7 +177,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -207,7 +207,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -237,7 +237,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -267,7 +267,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -297,7 +297,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 32,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -327,7 +327,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -357,7 +357,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -387,7 +387,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -417,7 +417,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -447,7 +447,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 47,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -477,7 +477,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -506,7 +506,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -535,7 +535,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 32,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -564,7 +564,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -680,7 +680,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 0,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -707,7 +707,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 32,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -733,7 +733,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 62,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -762,7 +762,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 63,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -788,7 +788,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 62,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -843,7 +843,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 63,
+      "ms": 78,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -872,7 +872,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 46,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -901,7 +901,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -930,7 +930,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 32,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -959,7 +959,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 32,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -988,7 +988,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 46,
+      "ms": 47,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1012,7 +1012,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1036,7 +1036,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1132,7 +1132,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1156,7 +1156,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1180,7 +1180,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1233,7 +1233,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 32,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1262,7 +1262,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1325,7 +1325,7 @@
         "grade",
         "fields"
       ],
-      "ms": 46,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0

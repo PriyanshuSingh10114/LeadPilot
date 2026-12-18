@@ -70,11 +70,13 @@ def guard(m):
 
 
 class Evidence(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     field: str
     quote: str
 
 
 class Facts(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     intent: str | None
     requirement: str | None
     service: str | None

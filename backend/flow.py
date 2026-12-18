@@ -156,6 +156,16 @@ def process(c, l, k, j, now, version, mode, fault):
 
     def qualify(s):
         history = "\n".join(r["data"]["message"] for r in rows(c, "lead_events", l))
+        if mode == "live":
+            history = "\n".join(
+                (
+                    ("Question about " + r["data"]["asked_field"])
+                    if r["data"].get("asked_field")
+                    else "Lead: " + r["data"]["text"]
+                )
+                for r in rows(c, "messages", l)
+                if r["data"]["direction"] == "in" or r["data"].get("asked_field")
+            )
         if fault == "timeout":
             raise TimeoutError()
         f = (
@@ -338,7 +348,14 @@ def deliver(c, l, k, j, now, fault):
         c,
         "messages",
         l,
-        dict(direction="out", action=a, text=j["text"], at=now, status="simulated"),
+        dict(
+            direction="out",
+            action=a,
+            text=j["text"],
+            at=now,
+            status="simulated",
+            asked_field=d["asked"][-1] if a == "clarify" else None,
+        ),
         "send:" + k,
     )
     d["last_contact"] = now

@@ -13,8 +13,8 @@ idempotency | 1 | 1
 sensitive | 1 | 1
 injection | 1 | 1
 optout | 1 | 1
-median_ms | 31 | 31
-p95_ms | 62.8 | 47
+median_ms | 16 | 16
+p95_ms | 47 | 43.2
 llm_median_ms | 0 | 0
 llm_p95_ms | 0 | 0
 tokens | 0 | 0

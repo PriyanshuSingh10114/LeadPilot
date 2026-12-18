@@ -1,0 +1,25 @@
+name: Workflow regression
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:localdemo@127.0.0.1:55432/postgres
+      EVAL_DATABASE_URL: postgresql://postgres:localdemo@127.0.0.1:55433/postgres
+      MODE: fixture
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: docker compose up -d --wait
+      - run: pip install -r backend/requirements.lock
+      - run: python -m backend.db && python -m pytest -q
+      - run: npm ci && npm run build -- --webpack && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: |
+          export API_TOKEN=$(openssl rand -hex 24)
+          python -m backend.flow &
+          cd frontend
+          npm test

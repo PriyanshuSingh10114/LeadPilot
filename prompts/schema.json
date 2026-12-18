@@ -1,6 +1,7 @@
 {
   "$defs": {
     "Evidence": {
+      "additionalProperties": false,
       "properties": {
         "field": {
           "title": "Field",
@@ -19,6 +20,7 @@
       "type": "object"
     }
   },
+  "additionalProperties": false,
   "properties": {
     "intent": {
       "anyOf": [
