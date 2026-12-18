@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langgraph>=1,<2
+openai>=2,<3
+pydantic>=2,<3
+psycopg[binary]
+phonenumbers
+pytest
+httpx
+pandas
+scikit-learn
+ruff
+python-dotenv
