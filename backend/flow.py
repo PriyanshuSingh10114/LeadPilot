@@ -108,7 +108,18 @@ def capture(c, source, e, lead=None):
         c,
         "workflow_jobs",
         l,
-        dict(state="pending", event=k, cid=e.correlation_id, attempt=0, due=0),
+        dict(
+            state="pending",
+            event=k,
+            cid=e.correlation_id,
+            attempt=0,
+            due=0,
+            redundant=not lead
+            and any(
+                r["id"] != k and r["data"]["message"] == e.message
+                for r in rows(c, "lead_events", l)
+            ),
+        ),
         k,
     )
     return dict(id=l, duplicate=False, correlation=e.correlation_id)
@@ -130,6 +141,8 @@ def process(c, l, k, j, now, version, mode, fault):
 
     def safety(s):
         status = d["status"]
+        if j.get("redundant"):
+            return {"next": "audit"}
         if status in ("HANDED_OVER", "OPTED_OUT", "CLOSED", "MEETING_BOOKED"):
             return {"next": "audit"}
         if j.get("timeout") and (
@@ -394,7 +407,9 @@ def tick(c, now=None, version="v2", mode="fixture", fault=None):
                     "CLOSED",
                     "MEETING_BOOKED",
                 ):
-                    review(c, l, d, "processing failure")
+                    j["resume"] = d["status"]
+                    put(c, "error_queue", l, dict(table=t, key=k, **j), t + k)
+                    transition(c, l, d, "ERROR")
         put(c, t, l, j, k)
         logging.warning(
             json.dumps(
