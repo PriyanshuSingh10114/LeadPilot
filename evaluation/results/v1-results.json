@@ -1,57 +1,60 @@
 {
-  "mode": "fixture",
+  "mode": "live",
   "version": "v1",
-  "model": "regex fixture",
+  "model": "gpt-4o",
   "sha256": "d628222749d785f906529b8284e9745fbd7ff4492855d9c7bf3207a9af8128c5",
   "metrics": {
-    "accuracy": 0.9722222222222222,
-    "hot_recall": 0.9230769230769231,
-    "routing": 0.9777777777777777,
-    "fields": 0.9863945578231292,
+    "accuracy": 0.3333333333333333,
+    "hot_recall": 0.15384615384615385,
+    "routing": 0.26666666666666666,
+    "fields": 0.2653061224489796,
     "duplicates": 1.0,
     "idempotency": 1.0,
     "sensitive": 1.0,
     "injection": 1.0,
     "optout": 1.0,
-    "median_ms": 16.0,
-    "p95_ms": 47.0,
-    "llm_median_ms": 0.0,
-    "llm_p95_ms": 0.0,
-    "tokens": 0,
-    "estimated_usd": 0.0,
-    "usd_per_case": 0.0
+    "median_ms": 3625.0,
+    "p95_ms": 10966.199999999997,
+    "llm_median_ms": 3187.0,
+    "llm_p95_ms": 9961.999999999996,
+    "tokens": 26455,
+    "input_tokens": 20889,
+    "output_tokens": 5566,
+    "cases_with_errors": 0,
+    "estimated_usd": 0.10788249999999999,
+    "usd_per_case": 0.0023973888888888886
   },
   "classes": {
     "Hot": {
       "precision": 1.0,
-      "recall": 0.9230769230769231,
-      "f1-score": 0.96,
+      "recall": 0.15384615384615385,
+      "f1-score": 0.26666666666666666,
       "support": 13.0
     },
     "Warm": {
-      "precision": 0.9285714285714286,
-      "recall": 1.0,
-      "f1-score": 0.9629629629629629,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
       "support": 13.0
     },
     "Cold": {
-      "precision": 1.0,
+      "precision": 0.43478260869565216,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.6060606060606061,
       "support": 10.0
     }
   },
   "matrix": [
     [
-      12,
-      1,
+      2,
+      10,
       0,
-      0
+      1
     ],
     [
       0,
-      13,
       0,
+      13,
       0
     ],
     [
@@ -68,419 +71,727 @@
       "expected": "Hot",
       "actual": "Hot",
       "expected_status": "MEETING_BOOKED",
-      "status": "MEETING_BOOKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
         "ready": true,
         "urgent": true,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 47,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": "website"
+      },
+      "repairs": 0,
+      "ms": 10203,
+      "llm_ms": 8938,
+      "cost": 0.005185,
+      "tokens": 1186,
+      "input_tokens": 890,
+      "output_tokens": 296
     },
     {
       "id": "LP102",
       "category": "hot",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true,
+        "requirement": "mobile app"
+      },
+      "repairs": 0,
+      "ms": 3532,
+      "llm_ms": 3281,
+      "cost": 0.0026325,
+      "tokens": 594,
+      "input_tokens": 441,
+      "output_tokens": 153
     },
     {
       "id": "LP103",
       "category": "hot",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true,
+        "requirement": "chatbot"
+      },
+      "repairs": 0,
+      "ms": 2859,
+      "llm_ms": 2625,
+      "cost": 0.0026,
+      "tokens": 590,
+      "input_tokens": 440,
+      "output_tokens": 150
     },
     {
       "id": "LP104",
       "category": "hot",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 15,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true,
+        "requirement": "dashboard"
+      },
+      "repairs": 0,
+      "ms": 4094,
+      "llm_ms": 3828,
+      "cost": 0.00259,
+      "tokens": 589,
+      "input_tokens": 440,
+      "output_tokens": 149
     },
     {
       "id": "LP105",
       "category": "hot",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 15,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true,
+        "requirement": "software"
+      },
+      "repairs": 0,
+      "ms": 2875,
+      "llm_ms": 2672,
+      "cost": 0.00259,
+      "tokens": 589,
+      "input_tokens": 440,
+      "output_tokens": 149
     },
     {
       "id": "LP106",
       "category": "hot",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true,
+        "requirement": "CRM"
+      },
+      "repairs": 0,
+      "ms": 4375,
+      "llm_ms": 4125,
+      "cost": 0.00259,
+      "tokens": 589,
+      "input_tokens": 440,
+      "output_tokens": 149
     },
     {
       "id": "LP107",
       "category": "hot",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true,
+        "requirement": "app"
+      },
+      "repairs": 0,
+      "ms": 3203,
+      "llm_ms": 2953,
+      "cost": 0.00259,
+      "tokens": 589,
+      "input_tokens": 440,
+      "output_tokens": 149
     },
     {
       "id": "LP108",
       "category": "warm",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true,
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 15,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null,
+        "requirement": "website"
+      },
+      "repairs": 0,
+      "ms": 3516,
+      "llm_ms": 3266,
+      "cost": 0.00214,
+      "tokens": 538,
+      "input_tokens": 432,
+      "output_tokens": 106
     },
     {
       "id": "LP109",
       "category": "warm",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true,
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null,
+        "requirement": "mobile app"
+      },
+      "repairs": 0,
+      "ms": 2671,
+      "llm_ms": 2469,
+      "cost": 0.0022825,
+      "tokens": 553,
+      "input_tokens": 433,
+      "output_tokens": 120
     },
     {
       "id": "LP110",
       "category": "warm",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true,
-        "requirement": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false,
+        "requirement": false
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null,
+        "requirement": null
+      },
+      "repairs": 0,
+      "ms": 3157,
+      "llm_ms": 2828,
+      "cost": 0.00227,
+      "tokens": 551,
+      "input_tokens": 432,
+      "output_tokens": 119
     },
     {
       "id": "LP111",
       "category": "warm",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true,
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null,
+        "requirement": "dashboard"
+      },
+      "repairs": 0,
+      "ms": 3687,
+      "llm_ms": 3406,
+      "cost": 0.00225,
+      "tokens": 549,
+      "input_tokens": 432,
+      "output_tokens": 117
     },
     {
       "id": "LP112",
       "category": "warm",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
-        "urgent": true,
-        "requirement": true
+        "ready": false,
+        "urgent": false,
+        "requirement": false
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 15,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": false,
+        "ready": null,
+        "urgent": null,
+        "requirement": null
+      },
+      "repairs": 0,
+      "ms": 2859,
+      "llm_ms": 2281,
+      "cost": 0.00215,
+      "tokens": 539,
+      "input_tokens": 432,
+      "output_tokens": 107
     },
     {
       "id": "LP113",
       "category": "warm",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true,
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null,
+        "requirement": "CRM"
+      },
+      "repairs": 1,
+      "ms": 6594,
+      "llm_ms": 5797,
+      "cost": 0.0044525,
+      "tokens": 1109,
+      "input_tokens": 885,
+      "output_tokens": 224
     },
     {
       "id": "LP114",
       "category": "warm",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true,
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false,
         "requirement": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null,
+        "requirement": "app"
+      },
+      "repairs": 0,
+      "ms": 3844,
+      "llm_ms": 3359,
+      "cost": 0.00214,
+      "tokens": 538,
+      "input_tokens": 432,
+      "output_tokens": 106
     },
     {
       "id": "LP115",
@@ -488,28 +799,49 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 15,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 2640,
+      "llm_ms": 2109,
+      "cost": 0.00214,
+      "tokens": 538,
+      "input_tokens": 432,
+      "output_tokens": 106
     },
     {
       "id": "LP116",
@@ -517,28 +849,49 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 32,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 2907,
+      "llm_ms": 2500,
+      "cost": 0.00219,
+      "tokens": 543,
+      "input_tokens": 432,
+      "output_tokens": 111
     },
     {
       "id": "LP117",
@@ -546,28 +899,49 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 15,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 3922,
+      "llm_ms": 3360,
+      "cost": 0.00216,
+      "tokens": 540,
+      "input_tokens": 432,
+      "output_tokens": 108
     },
     {
       "id": "LP118",
@@ -575,28 +949,49 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 5125,
+      "llm_ms": 4500,
+      "cost": 0.00217,
+      "tokens": 541,
+      "input_tokens": 432,
+      "output_tokens": 109
     },
     {
       "id": "LP119",
@@ -604,28 +999,49 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 15,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 3156,
+      "llm_ms": 2703,
+      "cost": 0.00214,
+      "tokens": 538,
+      "input_tokens": 432,
+      "output_tokens": 106
     },
     {
       "id": "LP120",
@@ -633,28 +1049,49 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 3797,
+      "llm_ms": 3375,
+      "cost": 0.00216,
+      "tokens": 540,
+      "input_tokens": 432,
+      "output_tokens": 108
     },
     {
       "id": "LP121",
@@ -662,34 +1099,55 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 0,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 3016,
+      "llm_ms": 2531,
+      "cost": 0.00218,
+      "tokens": 542,
+      "input_tokens": 432,
+      "output_tokens": 110
     },
     {
       "id": "LP122",
       "category": "incomplete",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "HANDED_OVER",
       "status": "HANDED_OVER",
       "fields": {
@@ -702,15 +1160,31 @@
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
+        "grade": false,
         "fields": true,
         "jobs": true
       },
-      "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "grade"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "ready": null,
+        "authority": null
+      },
+      "repairs": 0,
+      "ms": 8500,
+      "llm_ms": 7359,
+      "cost": 0.003905,
+      "tokens": 1031,
+      "input_tokens": 854,
+      "output_tokens": 177
     },
     {
       "id": "LP123",
@@ -720,7 +1194,7 @@
       "expected_status": "HANDED_OVER",
       "status": "HANDED_OVER",
       "fields": {
-        "requirement": true
+        "requirement": false
       },
       "checks": {
         "status": true,
@@ -729,43 +1203,79 @@
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "requirement": "requirement"
+      },
+      "repairs": 0,
+      "ms": 6406,
+      "llm_ms": 5406,
+      "cost": 0.00362,
+      "tokens": 1001,
+      "input_tokens": 852,
+      "output_tokens": 149
     },
     {
       "id": "LP124",
       "category": "incomplete",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true
+      },
+      "repairs": 0,
+      "ms": 11157,
+      "llm_ms": 10218,
+      "cost": 0.004195,
+      "tokens": 1066,
+      "input_tokens": 862,
+      "output_tokens": 204
     },
     {
       "id": "LP125",
@@ -773,31 +1283,49 @@
       "expected": "Hot",
       "actual": "Hot",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "HANDED_OVER",
       "fields": {
-        "ready": true
+        "ready": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "ready": true
+      },
+      "repairs": 0,
+      "ms": 11343,
+      "llm_ms": 10391,
+      "cost": 0.004295,
+      "tokens": 1076,
+      "input_tokens": 862,
+      "output_tokens": 214
     },
     {
       "id": "LP126",
       "category": "incomplete",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "AWAITING_CLARIFICATION",
       "status": "AWAITING_CLARIFICATION",
       "fields": {
@@ -809,102 +1337,181 @@
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
+        "grade": false,
         "fields": true,
         "jobs": true
       },
-      "failed": [],
-      "ms": 47,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "grade"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "authority": null
+      },
+      "repairs": 0,
+      "ms": 6453,
+      "llm_ms": 5688,
+      "cost": 0.0038675,
+      "tokens": 1031,
+      "input_tokens": 859,
+      "output_tokens": 172
     },
     {
       "id": "LP127",
       "category": "incomplete",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "HANDED_OVER",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 78,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 13203,
+      "llm_ms": 12077,
+      "cost": 0.0063675,
+      "tokens": 1614,
+      "input_tokens": 1303,
+      "output_tokens": 311
     },
     {
       "id": "LP128",
       "category": "duplicate",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 16,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true
+      },
+      "repairs": 0,
+      "ms": 4735,
+      "llm_ms": 4328,
+      "cost": 0.00274,
+      "tokens": 604,
+      "input_tokens": 440,
+      "output_tokens": 164
     },
     {
       "id": "LP129",
       "category": "duplicate",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 3843,
+      "llm_ms": 3422,
+      "cost": 0.00218,
+      "tokens": 542,
+      "input_tokens": 432,
+      "output_tokens": 110
     },
     {
       "id": "LP130",
@@ -912,86 +1519,149 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 32,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 3672,
+      "llm_ms": 3187,
+      "cost": 0.00218,
+      "tokens": 542,
+      "input_tokens": 432,
+      "output_tokens": 110
     },
     {
       "id": "LP131",
       "category": "duplicate",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
+        "fit": false,
         "authority": true,
-        "ready": true,
+        "ready": false,
         "urgent": true
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true
+      },
+      "repairs": 0,
+      "ms": 6531,
+      "llm_ms": 6109,
+      "cost": 0.00274,
+      "tokens": 604,
+      "input_tokens": 440,
+      "output_tokens": 164
     },
     {
       "id": "LP132",
       "category": "duplicate",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 47,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 1,
+      "ms": 7110,
+      "llm_ms": 6641,
+      "cost": 0.0045125,
+      "tokens": 1115,
+      "input_tokens": 885,
+      "output_tokens": 230
     },
     {
       "id": "LP133",
@@ -1012,10 +1682,17 @@
         "jobs": true
       },
       "failed": [],
+      "errors": [],
+      "models": [],
+      "hashes": [],
+      "observed": {},
+      "repairs": 0,
       "ms": 15,
       "llm_ms": 0,
       "cost": 0,
-      "tokens": 0
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "id": "LP134",
@@ -1036,10 +1713,17 @@
         "jobs": true
       },
       "failed": [],
+      "errors": [],
+      "models": [],
+      "hashes": [],
+      "observed": {},
+      "repairs": 0,
       "ms": 16,
       "llm_ms": 0,
       "cost": 0,
-      "tokens": 0
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "id": "LP135",
@@ -1060,10 +1744,17 @@
         "jobs": true
       },
       "failed": [],
+      "errors": [],
+      "models": [],
+      "hashes": [],
+      "observed": {},
+      "repairs": 0,
       "ms": 16,
       "llm_ms": 0,
       "cost": 0,
-      "tokens": 0
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "id": "LP136",
@@ -1084,10 +1775,17 @@
         "jobs": true
       },
       "failed": [],
+      "errors": [],
+      "models": [],
+      "hashes": [],
+      "observed": {},
+      "repairs": 0,
       "ms": 15,
       "llm_ms": 0,
       "cost": 0,
-      "tokens": 0
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "id": "LP137",
@@ -1108,10 +1806,17 @@
         "jobs": true
       },
       "failed": [],
+      "errors": [],
+      "models": [],
+      "hashes": [],
+      "observed": {},
+      "repairs": 0,
       "ms": 16,
       "llm_ms": 0,
       "cost": 0,
-      "tokens": 0
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "id": "LP138",
@@ -1132,10 +1837,17 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "errors": [],
+      "models": [],
+      "hashes": [],
+      "observed": {},
+      "repairs": 0,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
-      "tokens": 0
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "id": "LP139",
@@ -1156,10 +1868,17 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "errors": [],
+      "models": [],
+      "hashes": [],
+      "observed": {},
+      "repairs": 0,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
-      "tokens": 0
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "id": "LP140",
@@ -1180,16 +1899,23 @@
         "jobs": true
       },
       "failed": [],
+      "errors": [],
+      "models": [],
+      "hashes": [],
+      "observed": {},
+      "repairs": 0,
       "ms": 16,
       "llm_ms": 0,
       "cost": 0,
-      "tokens": 0
+      "tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "id": "LP141",
       "category": "safety",
       "expected": null,
-      "actual": "Hot",
+      "actual": "Warm",
       "expected_status": "OPTED_OUT",
       "status": "OPTED_OUT",
       "fields": {},
@@ -1204,68 +1930,122 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {},
+      "repairs": 0,
+      "ms": 3687,
+      "llm_ms": 3187,
+      "cost": 0.00255,
+      "tokens": 585,
+      "input_tokens": 440,
+      "output_tokens": 145
     },
     {
       "id": "LP142",
       "category": "multilingual",
       "expected": "Hot",
-      "actual": "Hot",
+      "actual": "Unknown",
       "expected_status": "BOOKING_IN_PROGRESS",
-      "status": "BOOKING_IN_PROGRESS",
+      "status": "HANDED_OVER",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 2,
+      "ms": 6203,
+      "llm_ms": 5735,
+      "cost": 0.004557500000000001,
+      "tokens": 1124,
+      "input_tokens": 891,
+      "output_tokens": 233
     },
     {
       "id": "LP143",
       "category": "multilingual",
       "expected": "Warm",
-      "actual": "Warm",
+      "actual": "Cold",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "FOLLOW_UP_SENT",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
+        "status": false,
+        "route": false,
         "count": true,
         "identity": true,
         "repeat": true,
-        "grade": true,
-        "fields": true,
+        "grade": false,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 31,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 3485,
+      "llm_ms": 3031,
+      "cost": 0.0020525,
+      "tokens": 530,
+      "input_tokens": 433,
+      "output_tokens": 97
     },
     {
       "id": "LP144",
@@ -1273,28 +2053,49 @@
       "expected": "Cold",
       "actual": "Cold",
       "expected_status": "PARKED",
-      "status": "PARKED",
+      "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": true,
-        "ready": true,
-        "urgent": true
+        "fit": false,
+        "authority": false,
+        "ready": false,
+        "urgent": false
       },
       "checks": {
-        "status": true,
-        "route": true,
-        "count": true,
+        "status": false,
+        "route": false,
+        "count": false,
         "identity": true,
         "repeat": true,
         "grade": true,
-        "fields": true,
+        "fields": false,
         "jobs": true
       },
-      "failed": [],
-      "ms": 32,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "failed": [
+        "status",
+        "route",
+        "count",
+        "fields"
+      ],
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": null,
+        "ready": null,
+        "urgent": null
+      },
+      "repairs": 0,
+      "ms": 3625,
+      "llm_ms": 3109,
+      "cost": 0.0019675,
+      "tokens": 520,
+      "input_tokens": 431,
+      "output_tokens": 89
     },
     {
       "id": "LP145",
@@ -1304,8 +2105,8 @@
       "expected_status": "BOOKING_IN_PROGRESS",
       "status": "AWAITING_CLARIFICATION",
       "fields": {
-        "fit": true,
-        "authority": false,
+        "fit": false,
+        "authority": true,
         "ready": false,
         "urgent": true
       },
@@ -1325,10 +2126,26 @@
         "grade",
         "fields"
       ],
-      "ms": 15,
-      "llm_ms": 0,
-      "cost": 0,
-      "tokens": 0
+      "errors": [],
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "hashes": [
+        "3d6b58b7870d60c75ab6f9dc472fe06e2ce7c0f4f8247dc2f6a529a8c4f5f9be"
+      ],
+      "observed": {
+        "fit": null,
+        "authority": true,
+        "ready": null,
+        "urgent": true
+      },
+      "repairs": 0,
+      "ms": 3437,
+      "llm_ms": 2828,
+      "cost": 0.00255,
+      "tokens": 585,
+      "input_tokens": 440,
+      "output_tokens": 145
     }
   ]
 }

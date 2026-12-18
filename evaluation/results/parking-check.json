@@ -1,0 +1,26 @@
+{
+  "message": "My business requirement is physical printing of 100 paper flyers. I do not need any software or digital technology services. There is no approved budget. I have no decision-making authority. My timeline is next year. It is not urgent.",
+  "status": "PARKED",
+  "grade": "Cold",
+  "missing": [
+    "ready"
+  ],
+  "outbound": 0,
+  "traces": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "version": "v2",
+      "ms": 6687,
+      "tokens": 1551,
+      "cost": 0.0063675,
+      "output": {
+        "fit": false,
+        "ready": null,
+        "urgent": false,
+        "ambiguous": false,
+        "authority": false,
+        "sensitive": false
+      }
+    }
+  ]
+}

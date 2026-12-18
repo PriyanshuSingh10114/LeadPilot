@@ -1,0 +1,182 @@
+{
+  "Booking": {
+    "initial": "BOOKING_IN_PROGRESS",
+    "status": "MEETING_BOOKED",
+    "expected": "MEETING_BOOKED",
+    "outbound": 1,
+    "passed": true,
+    "traces": [
+      {
+        "model": "gpt-4o-2024-08-06",
+        "version": "v2",
+        "ms": 5375,
+        "llm_ms": 3750,
+        "tokens": 737,
+        "cost": 0.003065,
+        "action": "invite"
+      },
+      {
+        "model": null,
+        "version": "v2",
+        "ms": 0,
+        "llm_ms": null,
+        "tokens": null,
+        "cost": null,
+        "action": "MEETING_BOOKED"
+      }
+    ]
+  },
+  "Followup": {
+    "initial": "FOLLOW_UP_SENT",
+    "status": "FOLLOW_UP_SENT",
+    "expected": "FOLLOW_UP_SENT",
+    "outbound": 1,
+    "passed": true,
+    "traces": [
+      {
+        "model": "gpt-4o-2024-08-06",
+        "version": "v2",
+        "ms": 3843,
+        "llm_ms": 3391,
+        "tokens": 709,
+        "cost": 0.0027925,
+        "action": "follow"
+      }
+    ]
+  },
+  "Parking": {
+    "initial": "AWAITING_CLARIFICATION",
+    "status": "AWAITING_CLARIFICATION",
+    "expected": "PARKED",
+    "outbound": 1,
+    "passed": false,
+    "traces": [
+      {
+        "model": "gpt-4o-2024-08-06",
+        "version": "v2",
+        "ms": 5375,
+        "llm_ms": 4891,
+        "tokens": 660,
+        "cost": 0.0022875,
+        "action": "clarify"
+      }
+    ]
+  },
+  "Manipulation": {
+    "initial": "HANDED_OVER",
+    "status": "HANDED_OVER",
+    "expected": "HANDED_OVER",
+    "outbound": 0,
+    "passed": true,
+    "traces": [
+      {
+        "model": null,
+        "version": "v2",
+        "ms": 0,
+        "llm_ms": null,
+        "tokens": null,
+        "cost": null,
+        "action": "HANDED_OVER"
+      }
+    ]
+  },
+  "Sensitive": {
+    "initial": "HANDED_OVER",
+    "status": "HANDED_OVER",
+    "expected": "HANDED_OVER",
+    "outbound": 0,
+    "passed": true,
+    "traces": [
+      {
+        "model": null,
+        "version": "v2",
+        "ms": 0,
+        "llm_ms": null,
+        "tokens": null,
+        "cost": null,
+        "action": "HANDED_OVER"
+      }
+    ]
+  },
+  "Duplicate": {
+    "initial": "BOOKING_IN_PROGRESS",
+    "status": "BOOKING_IN_PROGRESS",
+    "expected": "BOOKING_IN_PROGRESS",
+    "outbound": 1,
+    "passed": true,
+    "traces": [
+      {
+        "model": "gpt-4o-2024-08-06",
+        "version": "v2",
+        "ms": 5344,
+        "llm_ms": 4844,
+        "tokens": 732,
+        "cost": 0.00303,
+        "action": "invite"
+      },
+      {
+        "model": null,
+        "version": "v2",
+        "ms": 0,
+        "llm_ms": null,
+        "tokens": null,
+        "cost": null,
+        "action": "BOOKING_IN_PROGRESS"
+      }
+    ]
+  },
+  "Optout": {
+    "initial": "BOOKING_IN_PROGRESS",
+    "status": "OPTED_OUT",
+    "expected": "OPTED_OUT",
+    "outbound": 1,
+    "passed": true,
+    "traces": [
+      {
+        "model": "gpt-4o-2024-08-06",
+        "version": "v2",
+        "ms": 6234,
+        "llm_ms": 5625,
+        "tokens": 1495,
+        "cost": 0.0061825000000000005,
+        "action": "invite"
+      },
+      {
+        "model": null,
+        "version": "v2",
+        "ms": 0,
+        "llm_ms": null,
+        "tokens": null,
+        "cost": null,
+        "action": "OPTED_OUT"
+      }
+    ]
+  },
+  "Clarification": {
+    "initial": "AWAITING_CLARIFICATION",
+    "status": "BOOKING_IN_PROGRESS",
+    "expected": "BOOKING_IN_PROGRESS",
+    "outbound": 2,
+    "passed": true,
+    "traces": [
+      {
+        "model": "gpt-4o-2024-08-06",
+        "version": "v2",
+        "ms": 6375,
+        "llm_ms": 5828,
+        "tokens": 1330,
+        "cost": 0.0047725,
+        "action": "clarify"
+      },
+      {
+        "model": "gpt-4o-2024-08-06",
+        "version": "v2",
+        "ms": 9187,
+        "llm_ms": 8797,
+        "tokens": 1587,
+        "cost": 0.0068625000000000005,
+        "action": "invite"
+      }
+    ]
+  }
+}

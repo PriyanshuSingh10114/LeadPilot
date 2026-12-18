@@ -1,3 +1,60 @@
 # Failed checks
+- v1 LP101 expected Hot / MEETING_BOOKED, observed Hot / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP102 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP103 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP104 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP105 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP106 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP107 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP108 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP109 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP110 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP111 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP112 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP113 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP114 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP115 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP116 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP117 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP118 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP119 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP120 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP121 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP122 expected Warm / HANDED_OVER, observed Cold / HANDED_OVER. Check grade.
+- v1 LP123 expected Cold / HANDED_OVER, observed Cold / HANDED_OVER. Check fields.
+- v1 LP124 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP125 expected Hot / BOOKING_IN_PROGRESS, observed Hot / HANDED_OVER. Check status, route, count, fields.
+- v1 LP126 expected Warm / AWAITING_CLARIFICATION, observed Cold / AWAITING_CLARIFICATION. Check grade.
+- v1 LP127 expected Warm / FOLLOW_UP_SENT, observed Cold / HANDED_OVER. Check status, route, count, grade, fields.
+- v1 LP128 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP129 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP130 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v1 LP131 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP132 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP142 expected Hot / BOOKING_IN_PROGRESS, observed Unknown / HANDED_OVER. Check status, route, count, grade, fields.
+- v1 LP143 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v1 LP144 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
 - v1 LP145 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
-- v2 LP145 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v2 LP104 expected Hot / BOOKING_IN_PROGRESS, observed Hot / AWAITING_CLARIFICATION. Check status, route, fields.
+- v2 LP108 expected Warm / FOLLOW_UP_SENT, observed Unknown / HANDED_OVER. Check status, route, count, grade, fields.
+- v2 LP109 expected Warm / FOLLOW_UP_SENT, observed Warm / AWAITING_CLARIFICATION. Check status, route, fields.
+- v2 LP110 expected Warm / FOLLOW_UP_SENT, observed Unknown / HANDED_OVER. Check status, route, count, grade, fields.
+- v2 LP111 expected Warm / FOLLOW_UP_SENT, observed Unknown / HANDED_OVER. Check status, route, count, grade, fields.
+- v2 LP112 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v2 LP113 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v2 LP114 expected Warm / FOLLOW_UP_SENT, observed Unknown / HANDED_OVER. Check status, route, count, grade, fields.
+- v2 LP115 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v2 LP116 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v2 LP117 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v2 LP118 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v2 LP119 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v2 LP120 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v2 LP121 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v2 LP124 expected Hot / BOOKING_IN_PROGRESS, observed Warm / HANDED_OVER. Check status, route, count, grade, fields.
+- v2 LP126 expected Warm / AWAITING_CLARIFICATION, observed Warm / HANDED_OVER. Check status, route, count.
+- v2 LP127 expected Warm / FOLLOW_UP_SENT, observed Warm / HANDED_OVER. Check status, route, count, fields.
+- v2 LP129 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v2 LP130 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.
+- v2 LP132 expected Warm / FOLLOW_UP_SENT, observed Cold / AWAITING_CLARIFICATION. Check status, route, grade, fields.
+- v2 LP143 expected Warm / FOLLOW_UP_SENT, observed Unknown / HANDED_OVER. Check status, route, count, grade, fields.
+- v2 LP144 expected Cold / PARKED, observed Cold / AWAITING_CLARIFICATION. Check status, route, count, fields.

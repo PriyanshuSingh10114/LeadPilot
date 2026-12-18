@@ -1,7 +1,7 @@
 ,,Hot,Warm,Cold,Unknown
-v1,Hot,12,1,0,0
-v1,Warm,0,13,0,0
+v1,Hot,2,10,0,1
+v1,Warm,0,0,13,0
 v1,Cold,0,0,10,0
 v2,Hot,12,1,0,0
-v2,Warm,0,13,0,0
+v2,Warm,0,4,4,5
 v2,Cold,0,0,10,0
