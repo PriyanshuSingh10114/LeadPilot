@@ -7,17 +7,18 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4",
     "next": "^16",
     "react": "^19",
     "react-dom": "^19",
-    "tailwindcss": "^4",
-    "@tailwindcss/postcss": "^4"
+    "tailwindcss": "^4"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@playwright/test": "^1",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@playwright/test": "^1"
+    "prettier": "^3.10.3",
+    "typescript": "^5"
   }
 }
