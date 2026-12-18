@@ -1,10 +1,12 @@
 # LeadPilot AI
 
+**[Open the published evaluation](https://leadpilot-ai-three-gilt.vercel.app)** and choose **View published evaluation**. The read-only report covers 90 live GPT-4o journeys. The [FastAPI health endpoint](https://leadpilot-ai-api-three.vercel.app/healthz) is live. Hosted CRM, operator sign-in and unattended processing remain pending. See [deployment and verification](docs/deployment.md).
+
 Priyanshu Singh · VIT Bhopal University · Prewise Digital AI Workflows assessment
 
 ![Python](https://img.shields.io/badge/Python-3.11-22577a) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-CRM-336791) ![Next.js](https://img.shields.io/badge/Next.js-16-black)
 
-LeadPilot collects synthetic website and Instagram enquiries, records qualification evidence and lets sales operators inspect decisions, resolve reviews and replay failed work. All messaging and scheduling are simulations. No public deployment. Demo video pending recording.
+LeadPilot collects synthetic website and Instagram enquiries, records qualification evidence and lets sales operators inspect decisions, resolve reviews and replay failed work. All messaging and scheduling are simulations. The public deployment provides read-only evaluation access. Demo video pending recording.
 
 ![Local operator workspace captured by Playwright in fixture mode](docs/overview.png)
 
@@ -12,7 +14,7 @@ LeadPilot collects synthetic website and Instagram enquiries, records qualificat
 
 [Routing diagnosis and final checks](docs/routing-review.md) · [Four demo inputs and results](docs/demo-check.json) · [Recording plan](docs/demo-walkthrough.md)
 
-**Evaluator access.** The public repository contains the reports and setup instructions. The application was verified locally. No hosted URL is available. Use the randomly generated private API_TOKEN from a fresh local setup to sign in. For a shared demonstration, use a separate synthetic instance and exchange its temporary token privately. The current shared credential gives full operator access. Rotate it after the session.
+**Evaluator access.** The public repository contains the reports and setup instructions. The public report requires no credentials. Hosted operator access is pending database and credential configuration. Use the randomly generated private API_TOKEN from a fresh local setup to sign in. For a shared demonstration, use a separate synthetic instance and exchange its temporary token privately. The current shared credential gives full operator access. Rotate it after the session.
 
 The selected prompt is **V2** on GPT-4o (returned snapshot gpt-4o-2024-08-06). This checkout runs live inference with simulated delivery. Fresh installations default to fixture mode. The screenshot above shows the earlier fixture smoke test.
 
@@ -107,7 +109,7 @@ $env:BROWSER_CHANNEL='msedge'
 npm.cmd --prefix frontend test
 ```
 
-The CI workflow uses Chromium. Local results were 27 pytest passes, one Edge pass and a successful production build. Both [archived fixture passes](docs/fixture-report.md) scored 35/36 classifications, 12/13 Hot recall and 44/45 routes. Fixture runs now write to evaluation/fixture and leave the dashboard's live comparison intact. [Live report](docs/evaluation-report.md) · [Method and failure analysis](docs/method.md)
+The CI workflow uses Chromium. Local results were 29 pytest passes, one Edge pass and a successful production build. Both [archived fixture passes](docs/fixture-report.md) scored 35/36 classifications, 12/13 Hot recall and 44/45 routes. Fixture runs now write to evaluation/fixture and leave the dashboard's live comparison intact. [Live report](docs/evaluation-report.md) · [Method and failure analysis](docs/method.md)
 
 Use `python -m evaluation.audit` for offline consistency checks. With the live API and worker running, `python scripts/verify_live.py` creates synthetic records, consumes model tokens and reserves a simulated slot. Use a dedicated demo CRM with at least one free slot. To check the trace UI, supply the private API_TOKEN through the shell environment and run `node frontend/check-trace.mjs` with Edge installed. Avoid printing the token or adding it to shell history.
 

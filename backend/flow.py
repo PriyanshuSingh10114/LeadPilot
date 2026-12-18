@@ -452,6 +452,23 @@ def tick(c, now=None, version="v2", mode="fixture", fault=None):
     return False
 
 
+def process_pending_jobs(limit=4, budget=45):
+    """Each locked claim ends at commit or is released on rollback/disconnect."""
+    started = time.monotonic()
+    processed = 0
+    while processed < min(limit, 6) and time.monotonic() - started < min(budget, 60):
+        with tx() as c:
+            if not tick(
+                c, version=os.getenv("PROMPT", "v2"), mode=os.getenv("MODE", "fixture")
+            ):
+                break
+        processed += 1
+    return {
+        "processed": processed,
+        "elapsed_ms": round((time.monotonic() - started) * 1000),
+    }
+
+
 if __name__ == "__main__":
     while True:
         try:

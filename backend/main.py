@@ -7,7 +7,8 @@ from starlette.middleware.cors import CORSMiddleware
 from typing import Literal
 from .db import tx, rows, get, put, root
 from .policy import Event
-from .flow import capture, transition
+from .flow import capture, transition, process_pending_jobs
+import psycopg
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 calls = deque()
@@ -22,13 +23,16 @@ async def invalid(request, exc):
 @app.middleware("http")
 async def protect(request: Request, call_next):
     if request.method == "GET" and request.url.path == "/healthz":
-        return JSONResponse({"status":"ok"})
-    token = os.getenv("API_TOKEN", "")
+        return JSONResponse({"status": "ok"})
+    scheduler = request.url.path == "/api/internal/process-jobs"
+    token = os.getenv("SCHEDULER_SECRET" if scheduler else "API_TOKEN", "")
     if len(token) < 16 or not secrets.compare_digest(
         request.headers.get("authorization", "").encode(), ("Bearer " + token).encode()
     ):
         return JSONResponse({"detail": "Unauthorized"}, 401)
-    if request.method == "POST":
+    if not os.getenv("DATABASE_URL") and request.url.path != "/api/evaluation":
+        return JSONResponse({"detail": "Hosted CRM is not configured"}, 503)
+    if request.method == "POST" and not scheduler:
         size = 0
         async for part in request.stream():
             size += len(part)
@@ -61,10 +65,25 @@ app.add_middleware(
 )
 
 
+@app.post("/api/internal/process-jobs")
+def scheduled():
+    return process_pending_jobs()
+
+
+def finish(result):
+    if os.getenv("SERVERLESS") == "1" and not result.get("duplicate"):
+        try:
+            result["batch"] = process_pending_jobs(limit=2)
+        except psycopg.Error:
+            result["queued"] = True
+    return result
+
+
 @app.post("/api/webhooks/{source}")
 def submit(source: Literal["instagram", "website"], event: Event):
     with tx() as c:
-        return capture(c, source, event)
+        result = capture(c, source, event)
+    return finish(result)
 
 
 @app.post("/api/reply/{lead}")
@@ -72,7 +91,7 @@ def reply(lead: str, event: Event):
     with tx() as c:
         if not get(c, "leads", lead):
             raise HTTPException(404)
-        return capture(
+        result = capture(
             c,
             "reply",
             Event(
@@ -83,6 +102,7 @@ def reply(lead: str, event: Event):
             ),
             lead,
         )
+    return finish(result)
 
 
 @app.get("/api/dashboard")
@@ -154,4 +174,5 @@ def replay(c, key):
 @app.post("/api/retry/{key}")
 def retry(key: str):
     with tx() as c:
-        return replay(c, key)
+        result = replay(c, key)
+    return finish(result)

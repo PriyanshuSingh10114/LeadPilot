@@ -116,7 +116,7 @@ export default function Home() {
     paginate(0);
     if (i === 2 && !payload) edit(sample(src, samples.Hot));
   }
-  if (!key || !db)
+  if ((!key && !db?.preview) || !db)
     return (
       <main className="login">
         <section>
@@ -139,6 +139,15 @@ export default function Home() {
               {key ? "Connecting…" : "Sign in"}
             </button>
           </form>
+          <button disabled={!!key} onClick={async()=>{
+            try {
+              const response=await fetch("/published-evaluation.json");
+              if(!response.ok) throw Error("Report unavailable");
+              report(await response.json());error("");go(6);
+              save({mode:"Published results",preview:true});
+            } catch {error("Report unavailable")}
+          }}>View published evaluation →</button>
+          <p>Read-only results from 90 GPT-4o journeys. CRM access requires a configured database and operator credentials.</p>
           <strong>{err}</strong>
         </section>
       </main>
@@ -218,7 +227,7 @@ export default function Home() {
           ✦ LeadPilot <b>AI</b>
         </h2>
         <small>WORKSPACE</small>
-        {tabs.map((t, i) => (
+        {tabs.map((t, i) => db.preview && i!==6 ? null : (
           <button
             key={t}
             className={tab === i ? "active" : ""}
@@ -235,7 +244,7 @@ export default function Home() {
             open("");
           }}
         >
-          ↪　Sign out
+          {db.preview?"Operator login":"↪　Sign out"}
         </button>
       </aside>
       <main>
@@ -247,9 +256,9 @@ export default function Home() {
             </small>
             <h1>{d ? name(lead) : tabs[tab]}</h1>
           </div>
-          <button className="primary" onClick={() => nav(2)}>
+          {!db.preview && <button className="primary" onClick={() => nav(2)}>
             ＋ Capture lead
-          </button>
+          </button>}
         </header>
         {err && <strong role="alert">{err}</strong>}
         {busy && <p>Saving…</p>}
@@ -561,6 +570,7 @@ export default function Home() {
             {tab === 6 &&
               (ev.v1 ? (
                 <>
+                  <a className="underline" href="https://github.com/PriyanshuSingh10114/LeadPilot/blob/main/docs/routing-review.md">Routing analysis and limitations</a>
                   <p>
                     {ev.v1.model} · {ev.v1.mode} · {ev.v1.cases.length}{" "}
                     scenarios per variant

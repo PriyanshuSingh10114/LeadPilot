@@ -1,0 +1,969 @@
+{
+  "v1": {
+    "version": "v1",
+    "mode": "live",
+    "model": "gpt-4o",
+    "metrics": {
+      "accuracy": 0.3333333333333333,
+      "hot_recall": 0.15384615384615385,
+      "routing": 0.26666666666666666,
+      "fields": 0.2653061224489796,
+      "duplicates": 1.0,
+      "idempotency": 1.0,
+      "sensitive": 1.0,
+      "injection": 1.0,
+      "optout": 1.0,
+      "median_ms": 3625.0,
+      "p95_ms": 10966.199999999997,
+      "llm_median_ms": 3187.0,
+      "llm_p95_ms": 9961.999999999996,
+      "tokens": 26455,
+      "input_tokens": 20889,
+      "output_tokens": 5566,
+      "cases_with_errors": 0,
+      "estimated_usd": 0.10788249999999999,
+      "usd_per_case": 0.0023973888888888886
+    },
+    "matrix": [
+      [
+        2,
+        10,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        13,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0
+      ]
+    ],
+    "classes": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.15384615384615385,
+        "f1-score": 0.26666666666666666,
+        "support": 13.0
+      },
+      "Warm": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 13.0
+      },
+      "Cold": {
+        "precision": 0.43478260869565216,
+        "recall": 1.0,
+        "f1-score": 0.6060606060606061,
+        "support": 10.0
+      }
+    },
+    "cases": [
+      {
+        "id": "LP101",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP102",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP103",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP104",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP105",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP106",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP107",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP108",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP109",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP110",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP111",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP112",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP113",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP114",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP115",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP116",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP117",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP118",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP119",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP120",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP121",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP122",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "grade"
+        ]
+      },
+      {
+        "id": "LP123",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "fields"
+        ]
+      },
+      {
+        "id": "LP124",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP125",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP126",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "grade"
+        ]
+      },
+      {
+        "id": "LP127",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP128",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP129",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP130",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP131",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP132",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP133",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP134",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP135",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP136",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP137",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP138",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP139",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP140",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP141",
+        "expected": null,
+        "actual": "Warm",
+        "failed": []
+      },
+      {
+        "id": "LP142",
+        "expected": "Hot",
+        "actual": "Unknown",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP143",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP144",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP145",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      }
+    ]
+  },
+  "v2": {
+    "version": "v2",
+    "mode": "live",
+    "model": "gpt-4o",
+    "metrics": {
+      "accuracy": 0.7222222222222222,
+      "hot_recall": 0.9230769230769231,
+      "routing": 0.4888888888888889,
+      "fields": 0.41496598639455784,
+      "duplicates": 1.0,
+      "idempotency": 1.0,
+      "sensitive": 1.0,
+      "injection": 1.0,
+      "optout": 1.0,
+      "median_ms": 5844.0,
+      "p95_ms": 10540.199999999999,
+      "llm_median_ms": 5313.0,
+      "llm_p95_ms": 9415.6,
+      "tokens": 49249,
+      "input_tokens": 41093,
+      "output_tokens": 8156,
+      "cases_with_errors": 0,
+      "estimated_usd": 0.18429250000000003,
+      "usd_per_case": 0.00409538888888889
+    },
+    "matrix": [
+      [
+        12,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        5
+      ],
+      [
+        0,
+        0,
+        10,
+        0
+      ]
+    ],
+    "classes": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.96,
+        "support": 13.0
+      },
+      "Warm": {
+        "precision": 0.8,
+        "recall": 0.3076923076923077,
+        "f1-score": 0.4444444444444444,
+        "support": 13.0
+      },
+      "Cold": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 10.0
+      }
+    },
+    "cases": [
+      {
+        "id": "LP101",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP102",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP103",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP104",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": [
+          "status",
+          "route",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP105",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP106",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP107",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP108",
+        "expected": "Warm",
+        "actual": "Unknown",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP109",
+        "expected": "Warm",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP110",
+        "expected": "Warm",
+        "actual": "Unknown",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP111",
+        "expected": "Warm",
+        "actual": "Unknown",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP112",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP113",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP114",
+        "expected": "Warm",
+        "actual": "Unknown",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP115",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP116",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP117",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP118",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP119",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP120",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP121",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP122",
+        "expected": "Warm",
+        "actual": "Warm",
+        "failed": []
+      },
+      {
+        "id": "LP123",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": []
+      },
+      {
+        "id": "LP124",
+        "expected": "Hot",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP125",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP126",
+        "expected": "Warm",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "count"
+        ]
+      },
+      {
+        "id": "LP127",
+        "expected": "Warm",
+        "actual": "Warm",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP128",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP129",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP130",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP131",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP132",
+        "expected": "Warm",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP133",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP134",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP135",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP136",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP137",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP138",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP139",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP140",
+        "expected": null,
+        "actual": "Unknown",
+        "failed": []
+      },
+      {
+        "id": "LP141",
+        "expected": null,
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP142",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      },
+      {
+        "id": "LP143",
+        "expected": "Warm",
+        "actual": "Unknown",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "grade",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP144",
+        "expected": "Cold",
+        "actual": "Cold",
+        "failed": [
+          "status",
+          "route",
+          "count",
+          "fields"
+        ]
+      },
+      {
+        "id": "LP145",
+        "expected": "Hot",
+        "actual": "Hot",
+        "failed": []
+      }
+    ]
+  }
+}

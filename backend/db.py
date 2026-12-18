@@ -16,8 +16,17 @@ def uid():
 
 @contextmanager
 def tx(url=None, *, isolated_schema=False):
-    with psycopg.connect(url or os.environ["DATABASE_URL"], row_factory=dict_row) as c:
-        c.execute("set time zone 'UTC'")
+    with psycopg.connect(
+        url or os.environ["DATABASE_URL"],
+        row_factory=dict_row,
+        prepare_threshold=None,
+        connect_timeout=5,
+    ) as c:
+        c.execute("set local time zone 'UTC'")
+        if os.getenv("SERVERLESS") == "1":
+            c.execute("set local lock_timeout='6s'")
+            c.execute("set local statement_timeout='10s'")
+            c.execute("set local idle_in_transaction_session_timeout='55s'")
         if not isolated_schema:
             c.execute("select pg_advisory_xact_lock(718272)")
         yield c

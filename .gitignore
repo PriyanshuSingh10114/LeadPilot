@@ -11,3 +11,5 @@ test-results/
 *.tsbuildinfo
 .ruff_cache/
 .pgdata/
+.vercel/
+.api-stage/
