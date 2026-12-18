@@ -189,6 +189,8 @@ def extract(s, version, trace, mode):
             u = r.usage
             trace["model"] = r.model
             trace["tokens"] += u.total_tokens
+            trace["input_tokens"] = trace.get("input_tokens", 0) + u.prompt_tokens
+            trace["output_tokens"] = trace.get("output_tokens", 0) + u.completion_tokens
             trace["cost"] += (
                 u.prompt_tokens * float(os.getenv("INPUT_PRICE", ".15"))
                 + u.completion_tokens * float(os.getenv("OUTPUT_PRICE", ".60"))

@@ -15,10 +15,11 @@ def uid():
 
 
 @contextmanager
-def tx(url=None):
+def tx(url=None, *, isolated_schema=False):
     with psycopg.connect(url or os.environ["DATABASE_URL"], row_factory=dict_row) as c:
         c.execute("set time zone 'UTC'")
-        c.execute("select pg_advisory_xact_lock(718272)")
+        if not isolated_schema:
+            c.execute("select pg_advisory_xact_lock(718272)")
         yield c
 
 

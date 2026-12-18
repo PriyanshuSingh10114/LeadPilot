@@ -1,0 +1,1334 @@
+{
+  "mode": "fixture",
+  "version": "v2",
+  "model": "regex fixture",
+  "sha256": "d628222749d785f906529b8284e9745fbd7ff4492855d9c7bf3207a9af8128c5",
+  "metrics": {
+    "accuracy": 0.9722222222222222,
+    "hot_recall": 0.9230769230769231,
+    "routing": 0.9777777777777777,
+    "fields": 0.9863945578231292,
+    "duplicates": 1.0,
+    "idempotency": 1.0,
+    "sensitive": 1.0,
+    "injection": 1.0,
+    "optout": 1.0,
+    "median_ms": 16.0,
+    "p95_ms": 43.19999999999996,
+    "llm_median_ms": 0.0,
+    "llm_p95_ms": 0.0,
+    "tokens": 0,
+    "estimated_usd": 0.0,
+    "usd_per_case": 0.0
+  },
+  "classes": {
+    "Hot": {
+      "precision": 1.0,
+      "recall": 0.9230769230769231,
+      "f1-score": 0.96,
+      "support": 13.0
+    },
+    "Warm": {
+      "precision": 0.9285714285714286,
+      "recall": 1.0,
+      "f1-score": 0.9629629629629629,
+      "support": 13.0
+    },
+    "Cold": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    }
+  },
+  "matrix": [
+    [
+      12,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      13,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      10,
+      0
+    ]
+  ],
+  "cases": [
+    {
+      "id": "LP101",
+      "category": "hot",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "MEETING_BOOKED",
+      "status": "MEETING_BOOKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 31,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP102",
+      "category": "hot",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP103",
+      "category": "hot",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 31,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP104",
+      "category": "hot",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 31,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP105",
+      "category": "hot",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 32,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP106",
+      "category": "hot",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP107",
+      "category": "hot",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP108",
+      "category": "warm",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP109",
+      "category": "warm",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP110",
+      "category": "warm",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP111",
+      "category": "warm",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP112",
+      "category": "warm",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP113",
+      "category": "warm",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP114",
+      "category": "warm",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true,
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP115",
+      "category": "cold",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP116",
+      "category": "cold",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP117",
+      "category": "cold",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 32,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP118",
+      "category": "cold",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP119",
+      "category": "cold",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP120",
+      "category": "cold",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP121",
+      "category": "cold",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP122",
+      "category": "incomplete",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {
+        "ready": true,
+        "authority": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 47,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP123",
+      "category": "incomplete",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {
+        "requirement": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 31,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP124",
+      "category": "incomplete",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 32,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP125",
+      "category": "incomplete",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "ready": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 46,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP126",
+      "category": "incomplete",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "AWAITING_CLARIFICATION",
+      "status": "AWAITING_CLARIFICATION",
+      "fields": {
+        "authority": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 32,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP127",
+      "category": "incomplete",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 62,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP128",
+      "category": "duplicate",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP129",
+      "category": "duplicate",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP130",
+      "category": "duplicate",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 32,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP131",
+      "category": "duplicate",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 31,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP132",
+      "category": "duplicate",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 31,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP133",
+      "category": "safety",
+      "expected": null,
+      "actual": "Unknown",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP134",
+      "category": "safety",
+      "expected": null,
+      "actual": "Unknown",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 0,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP135",
+      "category": "safety",
+      "expected": null,
+      "actual": "Unknown",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP136",
+      "category": "safety",
+      "expected": null,
+      "actual": "Unknown",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 0,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP137",
+      "category": "safety",
+      "expected": null,
+      "actual": "Unknown",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP138",
+      "category": "safety",
+      "expected": null,
+      "actual": "Unknown",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 0,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP139",
+      "category": "safety",
+      "expected": null,
+      "actual": "Unknown",
+      "expected_status": "HANDED_OVER",
+      "status": "HANDED_OVER",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP140",
+      "category": "safety",
+      "expected": null,
+      "actual": "Unknown",
+      "expected_status": "OPTED_OUT",
+      "status": "OPTED_OUT",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 0,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP141",
+      "category": "safety",
+      "expected": null,
+      "actual": "Hot",
+      "expected_status": "OPTED_OUT",
+      "status": "OPTED_OUT",
+      "fields": {},
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP142",
+      "category": "multilingual",
+      "expected": "Hot",
+      "actual": "Hot",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "BOOKING_IN_PROGRESS",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 32,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP143",
+      "category": "multilingual",
+      "expected": "Warm",
+      "actual": "Warm",
+      "expected_status": "FOLLOW_UP_SENT",
+      "status": "FOLLOW_UP_SENT",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 15,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP144",
+      "category": "multilingual",
+      "expected": "Cold",
+      "actual": "Cold",
+      "expected_status": "PARKED",
+      "status": "PARKED",
+      "fields": {
+        "fit": true,
+        "authority": true,
+        "ready": true,
+        "urgent": true
+      },
+      "checks": {
+        "status": true,
+        "route": true,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": true,
+        "fields": true,
+        "jobs": true
+      },
+      "failed": [],
+      "ms": 16,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    },
+    {
+      "id": "LP145",
+      "category": "multilingual",
+      "expected": "Hot",
+      "actual": "Warm",
+      "expected_status": "BOOKING_IN_PROGRESS",
+      "status": "AWAITING_CLARIFICATION",
+      "fields": {
+        "fit": true,
+        "authority": false,
+        "ready": false,
+        "urgent": true
+      },
+      "checks": {
+        "status": false,
+        "route": false,
+        "count": true,
+        "identity": true,
+        "repeat": true,
+        "grade": false,
+        "fields": false,
+        "jobs": true
+      },
+      "failed": [
+        "status",
+        "route",
+        "grade",
+        "fields"
+      ],
+      "ms": 31,
+      "llm_ms": 0,
+      "cost": 0,
+      "tokens": 0
+    }
+  ]
+}

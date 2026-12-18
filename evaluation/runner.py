@@ -1,4 +1,5 @@
 import os, json, time, logging, hashlib
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import pandas as pd
 from sklearn.metrics import classification_report, confusion_matrix
@@ -16,7 +17,7 @@ def isolated():
     url = os.environ["EVAL_DATABASE_URL"]
     if url == os.getenv("DATABASE_URL"):
         raise RuntimeError("Use a separate test database")
-    with tx(url) as c:
+    with tx(url, isolated_schema=True) as c:
         schema = "test_" + uid()
         c.execute(f"create schema {schema}")
         c.execute(f"set local search_path to {schema}")
@@ -84,8 +85,18 @@ def journey(c, case, v, mode):
         fields=fields,
         checks=checks,
         failed=[k for k, b in checks.items() if not b],
+        errors=[
+            r["data"]["error"] for r in rows(c, "workflow_jobs") if "error" in r["data"]
+        ],
+        models=sorted({t["model"] for t in traces if t.get("model")}),
+        hashes=sorted({t["hash"] for t in traces if t.get("hash")}),
+        observed={k: f.get(k) for k in fields},
+        repairs=sum(t.get("repairs", 0) for t in traces),
         ms=round((time.monotonic() - start) * 1000),
-        **{k: sum(t.get(k, 0) for t in traces) for k in ["llm_ms", "cost", "tokens"]},
+        **{
+            k: sum(t.get(k, 0) for t in traces)
+            for k in ["llm_ms", "cost", "tokens", "input_tokens", "output_tokens"]
+        },
     )
 
 
@@ -95,6 +106,14 @@ def run(v, mode):
         for case in json.loads(dataset.read_text()):
             with c.transaction(force_rollback=True):
                 results.append(journey(c, case, v, mode))
+                if mode == "live":
+                    print(
+                        v,
+                        case["id"],
+                        results[-1]["tokens"],
+                        results[-1]["errors"],
+                        flush=True,
+                    )
     df = pd.DataFrame(results)
     graded = df.dropna(subset=["expected"])
     y, p = graded.expected, graded.actual
@@ -124,6 +143,9 @@ def run(v, mode):
         llm_median_ms=df.llm_ms.median(),
         llm_p95_ms=df.llm_ms.quantile(0.95),
         tokens=int(df.tokens.sum()),
+        input_tokens=int(df.input_tokens.sum()),
+        output_tokens=int(df.output_tokens.sum()),
+        cases_with_errors=sum(bool(x["errors"]) for x in results),
         estimated_usd=float(df.cost.sum()),
         usd_per_case=float(df.cost.mean()),
     )
@@ -146,7 +168,13 @@ if __name__ == "__main__":
         raise RuntimeError("missing key")
     out.mkdir(exist_ok=True)
     (root / "docs").mkdir(exist_ok=True)
-    both = {v: run(v, mode) for v in ("v1", "v2")}
+    if mode == "fixture":
+        out = root / "evaluation/fixture"
+        out.mkdir(exist_ok=True)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        jobs = {v: pool.submit(run, v, mode) for v in ("v1", "v2")}
+        both = {v: j.result() for v, j in jobs.items()}
+    assert both["v1"]["sha256"] == both["v2"]["sha256"]
     matrices = []
     failures = "# Failed checks\n"
     report = (
@@ -176,7 +204,10 @@ if __name__ == "__main__":
     pd.concat(matrices, keys=list(both)).to_csv(out / "confusion-matrix.csv")
     (out / "comparison.json").write_text(json.dumps(both, indent=2))
     (out / "failure-analysis.md").write_text(failures)
-    (root / "docs/evaluation-report.md").write_text(
+    (
+        root
+        / ("docs/evaluation-report.md" if mode == "live" else "docs/fixture-report.md")
+    ).write_text(
         report + "\n" + failures + "\nSee [method and limitations](method.md).",
         encoding="utf8",
     )
