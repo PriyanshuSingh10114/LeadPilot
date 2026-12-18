@@ -6,15 +6,15 @@ Metric | V1 | V2
 ---|---:|---:
 accuracy | 0.972222 | 0.972222
 hot_recall | 0.923077 | 0.923077
-routing | 0.955556 | 0.955556
+routing | 0.977778 | 0.977778
 fields | 0.986395 | 0.986395
 duplicates | 1 | 1
 idempotency | 1 | 1
 sensitive | 1 | 1
 injection | 1 | 1
 optout | 1 | 1
-median_ms | 16 | 16
-p95_ms | 31 | 78
+median_ms | 31 | 31
+p95_ms | 62.8 | 47
 llm_median_ms | 0 | 0
 llm_p95_ms | 0 | 0
 tokens | 0 | 0
@@ -48,9 +48,7 @@ Cold   1.000000  1.000000  1.000000     10.0
 ~~~
 
 # Failed checks
-- v1 LP127 expected Warm / FOLLOW_UP_SENT, observed Warm / HANDED_OVER. Check status, count.
 - v1 LP145 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
-- v2 LP127 expected Warm / FOLLOW_UP_SENT, observed Warm / HANDED_OVER. Check status, count.
 - v2 LP145 expected Hot / BOOKING_IN_PROGRESS, observed Warm / AWAITING_CLARIFICATION. Check status, route, grade, fields.
 
 See [method and limitations](method.md).

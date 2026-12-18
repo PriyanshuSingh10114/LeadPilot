@@ -6,15 +6,15 @@
   "metrics": {
     "accuracy": 0.9722222222222222,
     "hot_recall": 0.9230769230769231,
-    "routing": 0.9555555555555556,
+    "routing": 0.9777777777777777,
     "fields": 0.9863945578231292,
     "duplicates": 1.0,
     "idempotency": 1.0,
     "sensitive": 1.0,
     "injection": 1.0,
     "optout": 1.0,
-    "median_ms": 16.0,
-    "p95_ms": 31.0,
+    "median_ms": 31.0,
+    "p95_ms": 62.8,
     "llm_median_ms": 0.0,
     "llm_p95_ms": 0.0,
     "tokens": 0,
@@ -87,7 +87,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 63,
+      "ms": 94,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -117,7 +117,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 47,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -147,7 +147,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -207,7 +207,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -237,7 +237,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -267,7 +267,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -297,7 +297,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 32,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -327,7 +327,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -357,7 +357,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -387,7 +387,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -417,7 +417,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -447,7 +447,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 47,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -477,7 +477,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -506,7 +506,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -535,7 +535,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 31,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -593,7 +593,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -622,7 +622,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -651,7 +651,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -680,7 +680,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -707,7 +707,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 32,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -733,7 +733,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 62,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -762,7 +762,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 63,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -788,7 +788,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 62,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -814,7 +814,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 47,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -825,7 +825,7 @@
       "expected": "Warm",
       "actual": "Warm",
       "expected_status": "FOLLOW_UP_SENT",
-      "status": "HANDED_OVER",
+      "status": "FOLLOW_UP_SENT",
       "fields": {
         "fit": true,
         "authority": true,
@@ -833,20 +833,17 @@
         "urgent": true
       },
       "checks": {
-        "status": false,
+        "status": true,
         "route": true,
-        "count": false,
+        "count": true,
         "identity": true,
         "repeat": true,
         "grade": true,
         "fields": true,
         "jobs": true
       },
-      "failed": [
-        "status",
-        "count"
-      ],
-      "ms": 46,
+      "failed": [],
+      "ms": 63,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -875,7 +872,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 46,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -962,7 +959,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 32,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -991,7 +988,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 31,
+      "ms": 46,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1039,7 +1036,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 0,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1063,7 +1060,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1135,7 +1132,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 16,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1159,7 +1156,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 0,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1236,7 +1233,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 15,
+      "ms": 32,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1265,7 +1262,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 0,
+      "ms": 15,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1294,7 +1291,7 @@
         "jobs": true
       },
       "failed": [],
-      "ms": 16,
+      "ms": 32,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0
@@ -1328,7 +1325,7 @@
         "grade",
         "fields"
       ],
-      "ms": 0,
+      "ms": 46,
       "llm_ms": 0,
       "cost": 0,
       "tokens": 0

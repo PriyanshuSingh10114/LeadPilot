@@ -16,7 +16,7 @@ matrix = {
     "HANDED_OVER": "CLOSED",
     "CLOSED": "",
     "OPTED_OUT": "",
-    "ERROR": "QUALIFYING",
+    "ERROR": "NEW QUALIFYING SCORED AWAITING_CLARIFICATION BOOKING_IN_PROGRESS PARKED FOLLOW_UP_SENT",
 }
 
 
@@ -28,7 +28,7 @@ def transition(c, l, d, target, actor="worker"):
     if (
         not allowed
         or (target == "CLOSED") != (actor == "agent")
-        or (old == "ERROR" and target == "QUALIFYING" and actor != "retry")
+        or (old == "ERROR" and target in matrix[old].split() and actor != "retry")
     ):
         raise ValueError("invalid transition")
     d["status"] = target
@@ -141,12 +141,12 @@ def process(c, l, k, j, now, version, mode, fault):
 
     def safety(s):
         status = d["status"]
-        if j.get("redundant"):
+        if j.get("redundant") or status == "ERROR":
             return {"next": "audit"}
         if status in ("HANDED_OVER", "OPTED_OUT", "CLOSED", "MEETING_BOOKED"):
             return {"next": "audit"}
         if j.get("timeout") and (
-            status != "AWAITING_CLARIFICATION" or d.get("deadline") != j["due"]
+            status != "AWAITING_CLARIFICATION" or d.get("deadline") != j["deadline"]
         ):
             return {"next": "audit"}
         if status == "BOOKING_IN_PROGRESS" and e["kind"] == "reply":
@@ -323,7 +323,11 @@ def deliver(c, l, k, j, now, fault):
         or len(sent) >= int(os.getenv("CAP", "3"))
         or (
             a == "follow"
-            and any(now - r["at"] < float(os.getenv("INTERVAL", "86400")) for r in sent)
+            and any(
+                r.get("action") == "follow"
+                and now - r["at"] < float(os.getenv("INTERVAL", "86400"))
+                for r in sent
+            )
         )
     ):
         review(c, l, d, "consent or frequency restriction")
@@ -334,7 +338,7 @@ def deliver(c, l, k, j, now, fault):
         c,
         "messages",
         l,
-        dict(direction="out", text=j["text"], at=now, status="simulated"),
+        dict(direction="out", action=a, text=j["text"], at=now, status="simulated"),
         "send:" + k,
     )
     d["last_contact"] = now
@@ -350,6 +354,7 @@ def deliver(c, l, k, j, now, fault):
                 cid=j["cid"],
                 attempt=0,
                 due=d["deadline"],
+                deadline=d["deadline"],
                 timeout=True,
             ),
             "timeout:" + k,
