@@ -164,3 +164,32 @@ def test_conflict(c):
         ),
     )
     assert all(get(c, "leads", l)["status"] == "HANDED_OVER" for l in [a, b])
+
+
+def test_deadline_reuses_validated_facts(c, monkeypatch):
+    l = add(c, "website owner urgent")
+    drain(c)
+    before = get(c, "leads", l)
+    assert before["status"] == "AWAITING_CLARIFICATION"
+    monkeypatch.setattr("backend.flow.extract", lambda *_: pytest.fail("unexpected inference"))
+    assert tick(c, before["deadline"] + 1)
+    assert tick(c, before["deadline"] + 2)
+    after = get(c, "leads", l)
+    assert after["points"] == before["points"]
+    assert after["status"] == "BOOKING_IN_PROGRESS"
+    assert rows(c, "workflow_runs", l)[-1]["data"]["reused_qualification"]
+
+
+def test_scope_before_budget(c, monkeypatch):
+    facts = fixture("website")
+    facts.fit = None
+    monkeypatch.setattr("backend.flow.extract", lambda *_: facts)
+    l = add(c, "need design help")
+    drain(c)
+    assert get(c, "leads", l)["asked"] == ["fit"]
+
+
+def test_health_has_no_crm_access():
+    client = TestClient(app)
+    assert client.get("/healthz").json() == {"status":"ok"}
+    assert client.get("/api/dashboard").status_code == 401

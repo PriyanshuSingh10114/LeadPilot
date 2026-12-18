@@ -10,6 +10,10 @@ LeadPilot collects synthetic website and Instagram enquiries, records qualificat
 
 ## Live assessment results
 
+[Routing diagnosis and final checks](docs/routing-review.md) · [Four demo inputs and results](docs/demo-check.json) · [Recording plan](docs/demo-walkthrough.md)
+
+**Evaluator access.** The public repository contains the reports and setup instructions. The application was verified locally. No hosted URL is available. Use the randomly generated private API_TOKEN from a fresh local setup to sign in. For a shared demonstration, use a separate synthetic instance and exchange its temporary token privately. The current shared credential gives full operator access. Rotate it after the session.
+
 The selected prompt is **V2** on GPT-4o (returned snapshot gpt-4o-2024-08-06). This checkout runs live inference with simulated delivery. Fresh installations default to fixture mode. The screenshot above shows the earlier fixture smoke test.
 
 Metric | V1 | V2
@@ -68,7 +72,7 @@ Start the three processes above. For frontend development use `npm.cmd --prefix 
 
 ## API
 
-Every request needs Authorization Bearer with the operator token. JSON POST bodies are limited to 16 KiB. An accepted capture returns id, duplicate and initially correlation. Poll GET /api/dashboard for completion. GET /api/evaluation reads generated comparison data.
+Every /api request needs Authorization Bearer with the operator token. GET /healthz exposes process liveness only. JSON POST bodies are limited to 16 KiB. An accepted capture returns id, duplicate and initially correlation. Poll GET /api/dashboard for completion. GET /api/evaluation reads generated comparison data.
 
 ```json
 {"event_id":"e01","source_id":"visitor01","email":"demo@example.org","message":"I am the owner. Need a website this week. USD 5000 approved.","consent":true}
@@ -103,7 +107,7 @@ $env:BROWSER_CHANNEL='msedge'
 npm.cmd --prefix frontend test
 ```
 
-The CI workflow uses Chromium. Local results were 24 pytest passes, one Edge pass and a successful production build. Both [archived fixture passes](docs/fixture-report.md) scored 35/36 classifications, 12/13 Hot recall and 44/45 routes. Fixture runs now write to evaluation/fixture and leave the dashboard's live comparison intact. [Live report](docs/evaluation-report.md) · [Method and failure analysis](docs/method.md)
+The CI workflow uses Chromium. Local results were 27 pytest passes, one Edge pass and a successful production build. Both [archived fixture passes](docs/fixture-report.md) scored 35/36 classifications, 12/13 Hot recall and 44/45 routes. Fixture runs now write to evaluation/fixture and leave the dashboard's live comparison intact. [Live report](docs/evaluation-report.md) · [Method and failure analysis](docs/method.md)
 
 Use `python -m evaluation.audit` for offline consistency checks. With the live API and worker running, `python scripts/verify_live.py` creates synthetic records, consumes model tokens and reserves a simulated slot. Use a dedicated demo CRM with at least one free slot. To check the trace UI, supply the private API_TOKEN through the shell environment and run `node frontend/check-trace.mjs` with Edge installed. Avoid printing the token or adding it to shell history.
 

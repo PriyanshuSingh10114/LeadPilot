@@ -21,6 +21,8 @@ async def invalid(request, exc):
 
 @app.middleware("http")
 async def protect(request: Request, call_next):
+    if request.method == "GET" and request.url.path == "/healthz":
+        return JSONResponse({"status":"ok"})
     token = os.getenv("API_TOKEN", "")
     if len(token) < 16 or not secrets.compare_digest(
         request.headers.get("authorization", "").encode(), ("Bearer " + token).encode()

@@ -1,7 +1,7 @@
 import os, time, random, logging, json
 from langgraph.graph import StateGraph, END
 from .db import get, put, rows, uid, tx
-from .policy import guard, extract, questions, score
+from .policy import Facts, guard, extract, questions, score
 
 slots = os.getenv("SLOTS", "Tuesday 10 IST,Wednesday 14 IST,Friday 11 IST").split(",")
 matrix = {
@@ -155,6 +155,11 @@ def process(c, l, k, j, now, version, mode, fault):
         return {"next": "qualify"}
 
     def qualify(s):
+        if j.get("timeout"):
+            # A deadline adds no lead evidence. Reuse the facts behind this question.
+            saved = get(c, "qualifications", j["event"])
+            tr["reused_qualification"] = j["event"]
+            return {"facts": Facts.model_validate(saved) if saved else None}
         history = "\n".join(r["data"]["message"] for r in rows(c, "lead_events", l))
         if mode == "live":
             history = "\n".join(
@@ -177,6 +182,8 @@ def process(c, l, k, j, now, version, mode, fault):
 
     def validate(s):
         if s["facts"] is None:
+            tr["validation"] = "rejected"
+            tr["prior_score_only"] = "grade" in d
             review(c, l, d, "invalid extraction")
             return {"next": "audit"}
         return {"next": "store"}
@@ -210,7 +217,8 @@ def process(c, l, k, j, now, version, mode, fault):
             and len(d["asked"]) < 2
             and not j.get("timeout")
         ):
-            a = missing[0]
+            # Establish scope before asking commercial questions.
+            a = "fit" if "fit" in missing and f.requirement else missing[0]
             d["asked"].append(a)
             return {"action": "clarify", "body": questions[a]}
         if d["confidence"] < 0.75 or f.fit is None:
